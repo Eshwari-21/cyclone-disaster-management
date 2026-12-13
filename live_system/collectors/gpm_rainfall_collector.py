@@ -266,15 +266,9 @@ def collect_latest_rainfall():
 
 
 if __name__ == "__main__":
-
     try:
-
         collect_latest_rainfall()
-
     except Exception:
-
-        import traceback
-
-        print("\nRAINfall COLLECTION FAILED")
-
-        traceback.print_exc()
+        import logging
+        logging.exception("GPM RAINFALL COLLECTION FAILED")
+        raise SystemExit(1)
