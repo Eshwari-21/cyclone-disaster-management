@@ -1,0 +1,15 @@
+{
+    "district_count": 5,
+    "grid_cells": 17737,
+    "max_observation_age_hours": 35.61659451083334,
+    "risk_status": "STALE",
+    "inventory_status": "UNVERIFIED_OR_INCOMPLETE",
+    "readiness_status": "BLOCKED",
+    "operational_allocation_permitted": false,
+    "limitations": [
+        "Inventory quantities require independent verification.",
+        "Groundwater telemetry is not verified emergency water stock.",
+        "Rescue team allocation is not modeled.",
+        "Demand figures are planning estimates, not official requirements."
+    ]
+}

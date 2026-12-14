@@ -1,0 +1,119 @@
+{
+    "generated_at": "2026-12-14T05:25:23.797752+00:00",
+    "telemetry_source": "NWDP",
+    "telemetry_measurement": "Groundwater Level Telemetry 6 Hourly (meter)",
+    "anomaly_screening_threshold_m": -50.0,
+    "freshness_limit_hours": 24,
+    "threshold_note": "Provisional screening threshold only; not a validated physical groundwater limit.",
+    "telemetry_districts": [
+        {
+            "district": "SRIKAKULAM",
+            "telemetry_available": true,
+            "station_count": 21,
+            "screened_station_count": 21,
+            "median_latest_reading_m": -6.871,
+            "latest_observation": "2026-06-28T17:31:00+00:00",
+            "fresh_station_count": 0,
+            "stale_station_count": 21,
+            "extreme_review_station_count": 0
+        },
+        {
+            "district": "VIZIANAGARAM",
+            "telemetry_available": true,
+            "station_count": 15,
+            "screened_station_count": 15,
+            "median_latest_reading_m": -5.282,
+            "latest_observation": "2026-11-03T21:00:00+00:00",
+            "fresh_station_count": 0,
+            "stale_station_count": 15,
+            "extreme_review_station_count": 0
+        },
+        {
+            "district": "VISAKHAPATNAM",
+            "telemetry_available": true,
+            "station_count": 34,
+            "screened_station_count": 34,
+            "median_latest_reading_m": -7.0725,
+            "latest_observation": "2026-11-06T09:00:00+00:00",
+            "fresh_station_count": 0,
+            "stale_station_count": 34,
+            "extreme_review_station_count": 0
+        },
+        {
+            "district": "ANAKAPALLI",
+            "telemetry_available": false,
+            "station_count": 0,
+            "screened_station_count": 0,
+            "median_latest_reading_m": null,
+            "latest_observation": null,
+            "fresh_station_count": 0,
+            "stale_station_count": 0,
+            "extreme_review_station_count": 0
+        },
+        {
+            "district": "KAKINADA",
+            "telemetry_available": false,
+            "station_count": 0,
+            "screened_station_count": 0,
+            "median_latest_reading_m": null,
+            "latest_observation": null,
+            "fresh_station_count": 0,
+            "stale_station_count": 0,
+            "extreme_review_station_count": 0
+        }
+    ],
+    "apwrims_source": "APWRIMS",
+    "apwrims_retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+    "apwrims_districts": {
+        "Srikakulam": {
+            "current_level_m_bgl": 5.11,
+            "last_year_level_m_bgl": 4.95,
+            "pre_monsoon_level_m_bgl": 8.83,
+            "post_monsoon_level_m_bgl": 4.44,
+            "change_since_last_year_m": -0.16,
+            "change_since_pre_monsoon_m": 3.72,
+            "change_since_post_monsoon_m": -0.67,
+            "available_groundwater_tmc": 39.34
+        },
+        "Vizianagaram": {
+            "current_level_m_bgl": 3.2,
+            "last_year_level_m_bgl": 2.46,
+            "pre_monsoon_level_m_bgl": 6.29,
+            "post_monsoon_level_m_bgl": 1.87,
+            "change_since_last_year_m": -0.74,
+            "change_since_pre_monsoon_m": 3.09,
+            "change_since_post_monsoon_m": -1.32,
+            "available_groundwater_tmc": 41.31
+        },
+        "Visakhapatnam": {
+            "current_level_m_bgl": 5.72,
+            "last_year_level_m_bgl": 4.73,
+            "pre_monsoon_level_m_bgl": 10.46,
+            "post_monsoon_level_m_bgl": 5.23,
+            "change_since_last_year_m": -0.99,
+            "change_since_pre_monsoon_m": 4.74,
+            "change_since_post_monsoon_m": -0.5,
+            "available_groundwater_tmc": 4.91
+        },
+        "Anakapalli": {
+            "current_level_m_bgl": 4.18,
+            "last_year_level_m_bgl": 3.32,
+            "pre_monsoon_level_m_bgl": 7.18,
+            "post_monsoon_level_m_bgl": 3.38,
+            "change_since_last_year_m": -0.86,
+            "change_since_pre_monsoon_m": 3.0,
+            "change_since_post_monsoon_m": -0.8,
+            "available_groundwater_tmc": 27.23
+        },
+        "Kakinada": {
+            "current_level_m_bgl": 6.56,
+            "last_year_level_m_bgl": 6.32,
+            "pre_monsoon_level_m_bgl": 10.37,
+            "post_monsoon_level_m_bgl": 5.62,
+            "change_since_last_year_m": -0.24,
+            "change_since_pre_monsoon_m": 3.81,
+            "change_since_post_monsoon_m": -0.94,
+            "available_groundwater_tmc": 36.69
+        }
+    }
+}

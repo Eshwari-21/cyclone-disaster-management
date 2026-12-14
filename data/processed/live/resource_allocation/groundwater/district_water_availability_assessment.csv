@@ -1,0 +1,6 @@
+district_name,current_level_m_bgl,last_year_level_m_bgl,available_groundwater_tmc,reported_groundwater_billion_litres,data_source,retrieved_at,assessment_status,emergency_water_verified,deployable_water_litres
+Anakapalli,4.18,3.32,27.23,771.068,APWRIMS,2026-12-14T05:23:38.338424+00:00,REPORTED_GROUNDWATER_ONLY,False,
+Kakinada,6.56,6.32,36.69,1038.945,APWRIMS,2026-12-14T05:23:38.338424+00:00,REPORTED_GROUNDWATER_ONLY,False,
+Srikakulam,5.11,4.95,39.34,1113.985,APWRIMS,2026-12-14T05:23:38.338424+00:00,REPORTED_GROUNDWATER_ONLY,False,
+Visakhapatnam,5.72,4.73,4.91,139.036,APWRIMS,2026-12-14T05:23:38.338424+00:00,REPORTED_GROUNDWATER_ONLY,False,
+Vizianagaram,3.2,2.46,41.31,1169.769,APWRIMS,2026-12-14T05:23:38.338424+00:00,REPORTED_GROUNDWATER_ONLY,False,

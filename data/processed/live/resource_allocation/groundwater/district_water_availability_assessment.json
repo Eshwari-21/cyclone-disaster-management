@@ -1,0 +1,77 @@
+{
+    "source": "APWRIMS",
+    "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+    "district_count": 5,
+    "total_reported_groundwater_tmc": 149.48,
+    "total_reported_groundwater_billion_litres": 4232.803,
+    "emergency_water_verified": false,
+    "operational_water_allocation_permitted": false,
+    "limitations": [
+        "Reported groundwater is not equivalent to deployable drinking water.",
+        "Water quality and source accessibility require verification.",
+        "Borewell, pumping and distribution capacity are not yet established.",
+        "Emergency water inventory is not yet verified."
+    ],
+    "districts": [
+        {
+            "district_name": "Anakapalli",
+            "current_level_m_bgl": 4.18,
+            "last_year_level_m_bgl": 3.32,
+            "available_groundwater_tmc": 27.23,
+            "reported_groundwater_billion_litres": 771.068,
+            "data_source": "APWRIMS",
+            "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+            "assessment_status": "REPORTED_GROUNDWATER_ONLY",
+            "emergency_water_verified": false,
+            "deployable_water_litres": null
+        },
+        {
+            "district_name": "Kakinada",
+            "current_level_m_bgl": 6.56,
+            "last_year_level_m_bgl": 6.32,
+            "available_groundwater_tmc": 36.69,
+            "reported_groundwater_billion_litres": 1038.945,
+            "data_source": "APWRIMS",
+            "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+            "assessment_status": "REPORTED_GROUNDWATER_ONLY",
+            "emergency_water_verified": false,
+            "deployable_water_litres": null
+        },
+        {
+            "district_name": "Srikakulam",
+            "current_level_m_bgl": 5.11,
+            "last_year_level_m_bgl": 4.95,
+            "available_groundwater_tmc": 39.34,
+            "reported_groundwater_billion_litres": 1113.985,
+            "data_source": "APWRIMS",
+            "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+            "assessment_status": "REPORTED_GROUNDWATER_ONLY",
+            "emergency_water_verified": false,
+            "deployable_water_litres": null
+        },
+        {
+            "district_name": "Visakhapatnam",
+            "current_level_m_bgl": 5.72,
+            "last_year_level_m_bgl": 4.73,
+            "available_groundwater_tmc": 4.91,
+            "reported_groundwater_billion_litres": 139.036,
+            "data_source": "APWRIMS",
+            "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+            "assessment_status": "REPORTED_GROUNDWATER_ONLY",
+            "emergency_water_verified": false,
+            "deployable_water_litres": null
+        },
+        {
+            "district_name": "Vizianagaram",
+            "current_level_m_bgl": 3.2,
+            "last_year_level_m_bgl": 2.46,
+            "available_groundwater_tmc": 41.31,
+            "reported_groundwater_billion_litres": 1169.769,
+            "data_source": "APWRIMS",
+            "retrieved_at": "2026-12-14T05:23:38.338424+00:00",
+            "assessment_status": "REPORTED_GROUNDWATER_ONLY",
+            "emergency_water_verified": false,
+            "deployable_water_litres": null
+        }
+    ]
+}
