@@ -9,6 +9,21 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 
+# ==================================================
+# PAGE CONFIGURATION
+# ==================================================
+
+st.set_page_config(
+    page_title="Interactive Cyclone Risk Map",
+    page_icon="🗺️",
+    layout="wide"
+)
+
+
+# ==================================================
+# DATA PATH
+# ==================================================
+
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_PATH = (
@@ -19,6 +34,221 @@ DATA_PATH = (
     / "risk"
     / "live_risk_map.gpkg"
 )
+
+
+# ==================================================
+# DASHBOARD DESIGN
+# ==================================================
+
+st.markdown("""
+<style>
+
+/* Full page background */
+
+.stApp {
+    background-color: #f5f7fb;
+}
+
+/* Full width content */
+
+.block-container {
+    max-width: 100%;
+    padding: 1.5rem 2.5rem 2rem 2.5rem;
+}
+
+/* Dark blue full-width header */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #183b60 0%, #285b85 100%);
+    padding: 29px 34px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.dashboard-title {
+    color: #ffffff !important;
+    font-size: 29px;
+    font-weight: 650;
+    margin: 0 0 9px 0;
+}
+
+.dashboard-subtitle {
+    color: #d6e4f0 !important;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Section headings */
+
+.section-heading {
+    color: #344f6b;
+    font-size: 20px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: #8292a3;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+/* Visualization and filter panels */
+
+.section-panel {
+    background: #edf3f9;
+    border: 1px solid #dbe5ef;
+    border-radius: 13px;
+    padding: 17px 21px;
+    margin-bottom: 13px;
+}
+
+/* Summary heading */
+
+.summary-heading {
+    color: #344f6b;
+    font-size: 21px;
+    font-weight: 650;
+    margin-top: 8px;
+    margin-bottom: 17px;
+}
+
+/* Metric cards */
+
+.metric-card {
+    min-height: 128px;
+    border-radius: 13px;
+    padding: 17px 18px;
+    border: 1px solid rgba(80, 100, 125, 0.13);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.metric-icon {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.metric-label {
+    font-size: 13px;
+    font-weight: 550;
+    margin-bottom: 8px;
+}
+
+.metric-value {
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+/* Pastel blue */
+
+.metric-blue {
+    background: #edf5fc;
+    color: #365b7b;
+}
+
+.metric-blue .metric-icon {
+    color: #789bb9;
+}
+
+/* Pastel rose */
+
+.metric-rose {
+    background: #fbeeee;
+    color: #875656;
+}
+
+.metric-rose .metric-icon {
+    color: #c58b8b;
+}
+
+/* Pastel cream */
+
+.metric-cream {
+    background: #fbf4e9;
+    color: #876c42;
+}
+
+.metric-cream .metric-icon {
+    color: #c2a16e;
+}
+
+/* Pastel purple */
+
+.metric-purple {
+    background: #f1eef9;
+    color: #685b89;
+}
+
+.metric-purple .metric-icon {
+    color: #9a8cbd;
+}
+
+/* Pastel green */
+
+.metric-green {
+    background: #eef6f0;
+    color: #4f735b;
+}
+
+.metric-green .metric-icon {
+    color: #86a991;
+}
+
+/* Input labels */
+
+div[data-testid="stRadio"] label,
+div[data-testid="stMultiSelect"] label,
+div[data-testid="stSelectbox"] label {
+    color: #536b83;
+    font-weight: 550;
+}
+
+/* Radio spacing */
+
+div[data-testid="stRadio"] {
+    padding-top: 5px;
+    padding-bottom: 3px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: #dfe7ef !important;
+}
+
+/* Alerts */
+
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# ==================================================
+# SUMMARY CARD FUNCTION
+# ==================================================
+
+def render_metric_card(label, value, icon, card_class):
+
+    st.markdown(
+        f"""
+        <div class="metric-card {card_class}">
+            <div>
+                <div class="metric-icon">{icon}</div>
+                <div class="metric-label">{label}</div>
+            </div>
+            <div class="metric-value">{value}</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # ==================================================
@@ -57,12 +287,18 @@ def load_risk_data(path):
 # PAGE HEADER
 # ==================================================
 
-st.title("🗺️ Interactive Cyclone Risk Map")
+st.markdown("""
+<div class="dashboard-header">
+    <div class="dashboard-title">
+        🗺️ Interactive Cyclone Risk Map
+    </div>
+    <div class="dashboard-subtitle">
+        Geospatial risk monitoring and live rainfall context
+        for coastal Andhra Pradesh.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
-st.caption(
-    "Geospatial risk monitoring and live rainfall context "
-    "for coastal Andhra Pradesh."
-)
 
 if not DATA_PATH.exists():
     st.error(f"Risk dataset not found: {DATA_PATH}")
@@ -77,10 +313,18 @@ except Exception as error:
 
 
 # ==================================================
-# FILTERS
+# MAP VISUALIZATION
 # ==================================================
 
-st.subheader("Map Visualization")
+st.markdown("""
+<div class="section-panel">
+    <div class="section-heading">Map Visualization</div>
+    <div class="section-subtitle">
+        Select the geographical information layer
+        you want to visualize.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 selected_layer = st.radio(
     "Select Map Layer",
@@ -91,13 +335,25 @@ selected_layer = st.radio(
     horizontal=True
 )
 
-st.divider()
 
-st.subheader("Map Filters")
+# ==================================================
+# MAP FILTERS
+# ==================================================
+
+st.markdown("""
+<div class="section-panel">
+    <div class="section-heading">Map Filters</div>
+    <div class="section-subtitle">
+        Filter grid cells according to historical risk,
+        rainfall status and observation freshness.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
+
     risk_options = ["All"] + sorted(
         gdf["baseline_risk_category"].dropna().unique().tolist()
     )
@@ -109,6 +365,7 @@ with col1:
     )
 
 with col2:
+
     rainfall_options = ["All"] + sorted(
         gdf["live_rainfall_status"].dropna().unique().tolist()
     )
@@ -119,6 +376,7 @@ with col2:
     )
 
 with col3:
+
     freshness_options = ["All"] + sorted(
         gdf["observation_status"].dropna().unique().tolist()
     )
@@ -148,7 +406,6 @@ if selected_freshness != "All":
     ]
 
 
-
 # ==================================================
 # DYNAMIC SUMMARY METRICS
 # ==================================================
@@ -157,32 +414,65 @@ st.divider()
 
 if selected_layer == "Historical Cyclone Risk":
 
-    st.subheader("Historical Risk Summary")
+    st.markdown(
+        '<div class="summary-heading">Historical Risk Summary</div>',
+        unsafe_allow_html=True
+    )
 
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-        st.metric("Total Grid Cells", f"{len(filtered):,}")
+
+        render_metric_card(
+            "Total Grid Cells",
+            f"{len(filtered):,}",
+            "▦",
+            "metric-blue"
+        )
 
     with col2:
+
         very_high = (
             filtered["baseline_risk_category"] == "Very High"
         ).sum()
-        st.metric("Very High Risk Cells", f"{very_high:,}")
+
+        render_metric_card(
+            "Very High Risk Cells",
+            f"{very_high:,}",
+            "▲",
+            "metric-rose"
+        )
 
     with col3:
+
         high = (
             filtered["baseline_risk_category"] == "High"
         ).sum()
-        st.metric("High Risk Cells", f"{high:,}")
+
+        render_metric_card(
+            "High Risk Cells",
+            f"{high:,}",
+            "◆",
+            "metric-cream"
+        )
 
     with col4:
+
         mean_score = filtered["baseline_risk_score"].mean()
-        st.metric("Mean Risk Score", f"{mean_score:.2f}/100")
+
+        render_metric_card(
+            "Mean Risk Score",
+            f"{mean_score:.2f}/100",
+            "◉",
+            "metric-purple"
+        )
 
 else:
 
-    st.subheader("Live Rainfall Monitoring Summary")
+    st.markdown(
+        '<div class="summary-heading">Live Rainfall Monitoring Summary</div>',
+        unsafe_allow_html=True
+    )
 
     fresh_data = filtered[
         filtered["observation_status"] == "Fresh"
@@ -195,15 +485,34 @@ else:
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-        st.metric("Total Grid Cells", f"{len(filtered):,}")
+
+        render_metric_card(
+            "Total Grid Cells",
+            f"{len(filtered):,}",
+            "▦",
+            "metric-blue"
+        )
 
     with col2:
-        st.metric("Fresh Observations", f"{len(fresh_data):,}")
+
+        render_metric_card(
+            "Fresh Observations",
+            f"{len(fresh_data):,}",
+            "◉",
+            "metric-green"
+        )
 
     with col3:
-        st.metric("Stale Observations", f"{stale_count:,}")
+
+        render_metric_card(
+            "Stale Observations",
+            f"{stale_count:,}",
+            "◷",
+            "metric-rose"
+        )
 
     with col4:
+
         if not fresh_data.empty:
 
             rainfall_positive = (
@@ -219,12 +528,14 @@ else:
             )
 
         else:
+
             st.metric(
                 "Rainfall-Positive Cells",
                 "Unavailable"
             )
 
     if fresh_data.empty:
+
         st.warning(
             "No fresh satellite observations are available. "
             "Current rainfall conditions cannot be determined "
@@ -237,6 +548,7 @@ else:
 # ==================================================
 
 if not gdf.empty:
+
     latest_time = pd.to_datetime(
         gdf["latest_observation_time"],
         utc=True,
@@ -249,6 +561,7 @@ if not gdf.empty:
     ).max()
 
     if pd.notna(latest_time):
+
         st.info(
             f"Latest satellite observation: "
             f"{latest_time.strftime('%d %B %Y, %H:%M UTC')} | "
@@ -300,7 +613,6 @@ tooltip_aliases = [
 ]
 
 
-
 def style_function(feature):
 
     properties = feature["properties"]
@@ -315,6 +627,7 @@ def style_function(feature):
         color = RISK_COLORS.get(category, "#808080")
 
     else:
+
         freshness = properties.get(
             "observation_status"
         )
@@ -351,6 +664,7 @@ def style_function(feature):
         "fillOpacity": 0.7
     }
 
+
 folium.GeoJson(
     filtered,
     name="Historical Risk Grid",
@@ -371,7 +685,6 @@ folium.GeoJson(
 # ==================================================
 # MAP LEGEND
 # ==================================================
-
 
 if selected_layer == "Historical Cyclone Risk":
 
@@ -504,11 +817,13 @@ if clicked:
         )
 
     else:
+
         st.info(
             "No grid cell was found at the selected map location."
         )
 
 else:
+
     st.info(
         "Click inside a grid cell on the map to view its detailed information."
     )
