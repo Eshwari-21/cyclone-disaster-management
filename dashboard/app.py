@@ -11,6 +11,17 @@ from streamlit_folium import st_folium
 
 
 # ==================================================
+# PAGE CONFIGURATION
+# ==================================================
+
+st.set_page_config(
+    page_title="Geographic Risk Distribution",
+    page_icon="🗺️",
+    layout="wide",
+)
+
+
+# ==================================================
 # PATHS AND CONFIGURATION
 # ==================================================
 
@@ -33,6 +44,149 @@ RISK_COLORS = {
     "High": "#F28C28",
     "Very High": "#D62828",
 }
+
+
+# ==================================================
+# PAGE DESIGN
+# ==================================================
+
+st.markdown(
+    """
+    <style>
+
+    /* Full-width page */
+    .block-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+        padding-top: 1.5rem !important;
+    }
+
+    /* Background */
+    .stApp {
+        background-color: #f5f7fb;
+    }
+
+    /* Main heading banner */
+    .geo-header {
+        width: 100%;
+        box-sizing: border-box;
+        background: linear-gradient(110deg, #183b60, #285b85);
+        padding: 28px 32px;
+        border-radius: 13px;
+        margin-bottom: 25px;
+    }
+
+    /* Main heading */
+    .geo-title {
+        color: white;
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* Subtitle */
+    .geo-subtitle {
+        color: #dce8f3;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    /* Layer heading */
+    .layer-heading {
+        color: #244665;
+        font-size: 20px;
+        font-weight: 650;
+        margin-bottom: 5px;
+    }
+
+    .layer-subtitle {
+        color: #75869a;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    /* Card content */
+    .layer-card-title {
+        color: #365b7b;
+        font-size: 17px;
+        font-weight: 650;
+        margin-bottom: 5px;
+    }
+
+    .layer-card-description {
+        color: #71849a;
+        font-size: 13px;
+        min-height: 38px;
+    }
+
+    /* Buttons */
+    div.st-key-live_layer button,
+    div.st-key-historical_layer button {
+        width: 100%;
+        border-radius: 9px;
+        min-height: 43px;
+        font-weight: 600;
+    }
+
+    /* Selected button */
+    div.st-key-live_layer button[kind="primary"],
+    div.st-key-historical_layer button[kind="primary"] {
+        background-color: #dcebf8;
+        color: #244665;
+        border: 1px solid #8aaccb;
+    }
+
+    /* Unselected button */
+    div.st-key-live_layer button[kind="secondary"],
+    div.st-key-historical_layer button[kind="secondary"] {
+        background-color: #ffffff;
+        color: #365b7b;
+        border: 1px solid #dce5ef;
+    }
+
+    /* Hover */
+    div.st-key-live_layer button:hover,
+    div.st-key-historical_layer button:hover {
+        border-color: #789fbe;
+        color: #244665;
+    }
+
+    /* Section spacing */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px;
+    }
+
+    /* Divider */
+    hr {
+        border-color: #dce5ef;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+# ==================================================
+# MAIN PAGE HEADER
+# ==================================================
+
+st.markdown(
+    """
+    <div class="geo-header">
+        <div class="geo-title">
+            Geographic Risk Distribution
+        </div>
+        <div class="geo-subtitle">
+            Explore cyclone risk patterns and satellite-derived
+            rainfall observations across coastal Andhra Pradesh.
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 # ==================================================
@@ -74,7 +228,7 @@ def load_risk_data(path):
 
     gdf["latest_rainfall_mm_hr"] = pd.to_numeric(
         gdf["latest_rainfall_mm_hr"],
-        errors="coerce"
+        errors="coerce",
     )
 
     return gdf
@@ -93,26 +247,121 @@ except Exception as error:
 
 
 # ==================================================
-# MAP LAYER SELECTION
+# MAP LAYER SELECTION - INTERACTIVE CARDS
 # ==================================================
 
-st.subheader("Geographic Risk Distribution")
+if "risk_map_layer" not in st.session_state:
+    st.session_state["risk_map_layer"] = (
+        "Live Rainfall Monitoring"
+    )
 
-selected_layer = st.radio(
-    "Map Layer",
-    [
-        "Live Rainfall Monitoring",
-        "Historical Cyclone Risk",
-    ],
-    horizontal=True,
-    key="risk_map_layer",
+
+st.markdown(
+    """
+    <div class="layer-heading">
+        Select Map Layer
+    </div>
+
+    <div class="layer-subtitle">
+        Choose a monitoring layer to explore its geographic distribution.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+
+
+col1, col2 = st.columns(2, gap="large")
+
+
+# ------------------------------
+# LIVE RAINFALL CARD
+# ------------------------------
+
+with col1:
+
+    live_selected = (
+        st.session_state["risk_map_layer"]
+        == "Live Rainfall Monitoring"
+    )
+
+    with st.container(border=True):
+
+        st.markdown(
+            '<div class="layer-card-title">'
+            '🌧️ Live Rainfall Monitoring</div>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown(
+            '<div class="layer-card-description">'
+            'Explore satellite-derived rainfall distribution '
+            'and rainfall intensity across the study area.'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+
+        if st.button(
+            "Selected ✓" if live_selected else "View Live Rainfall",
+            key="live_layer",
+            type="primary" if live_selected else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["risk_map_layer"] = (
+                "Live Rainfall Monitoring"
+            )
+            st.rerun()
+
+
+# ------------------------------
+# HISTORICAL RISK CARD
+# ------------------------------
+
+with col2:
+
+    historical_selected = (
+        st.session_state["risk_map_layer"]
+        == "Historical Cyclone Risk"
+    )
+
+    with st.container(border=True):
+
+        st.markdown(
+            '<div class="layer-card-title">'
+            '🌀 Historical Cyclone Risk</div>',
+            unsafe_allow_html=True,
+        )
+
+        st.markdown(
+            '<div class="layer-card-description">'
+            'Explore the baseline cyclone risk categories '
+            'and their geographic distribution.'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+
+        if st.button(
+            "Selected ✓" if historical_selected else "View Historical Risk",
+            key="historical_layer",
+            type="primary" if historical_selected else "secondary",
+            use_container_width=True,
+        ):
+            st.session_state["risk_map_layer"] = (
+                "Historical Cyclone Risk"
+            )
+            st.rerun()
+
+
+selected_layer = st.session_state["risk_map_layer"]
+
 
 if selected_layer == "Live Rainfall Monitoring":
 
     st.caption(
         f"GPM Rainfall Observation | {REFERENCE_TIME}"
     )
+
+
+st.divider()
 
 
 # ==================================================
@@ -129,6 +378,7 @@ minx, miny, maxx, maxy = filtered.total_bounds
 
 center_lat = (miny + maxy) / 2
 center_lon = (minx + maxx) / 2
+
 
 risk_map = folium.Map(
     location=[center_lat, center_lon],
@@ -154,7 +404,7 @@ def style_function(feature):
 
         color = RISK_COLORS.get(
             category,
-            "#808080"
+            "#808080",
         )
 
     else:
@@ -279,6 +529,7 @@ else:
     </div>
     """
 
+
 risk_map.get_root().html.add_child(
     folium.Element(legend_html)
 )
@@ -292,6 +543,7 @@ risk_map.fit_bounds([
     [miny, minx],
     [maxy, maxx],
 ])
+
 
 map_result = st_folium(
     risk_map,
