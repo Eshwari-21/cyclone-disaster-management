@@ -1,0 +1,87 @@
+module,district,metric,reference,gemini,status
+Groundwater,Srikakulam,current_level_m_bgl,5.11,5.11,PASS
+Groundwater,Srikakulam,last_year_level_m_bgl,4.95,4.95,PASS
+Groundwater,Srikakulam,pre_monsoon_level_m_bgl,8.83,8.83,PASS
+Groundwater,Srikakulam,post_monsoon_level_m_bgl,4.44,4.44,PASS
+Groundwater,Srikakulam,reported_available_groundwater_tmc,39.34,39.34,PASS
+Groundwater,Srikakulam,reported_availability_billion_litres,1113.985,1113.99,PASS
+Water planning,Srikakulam,pop,2146423.83,2146423.83,PASS
+Water planning,Srikakulam,high,2142753.87,2142753.87,PASS
+Water planning,Srikakulam,avg,67.64623866926516,67.65,PASS
+Water planning,Srikakulam,maximum,88.94441762847714,88.94,PASS
+Water planning,Srikakulam,rain,0.0,0.00,PASS
+Water planning,Srikakulam,cells,4763.0,4763,PASS
+Water planning,Srikakulam,demand,96423924.15,96423924.15,PASS
+Water planning,Srikakulam,billion litres,1113.985,1113.985,PASS
+Water planning,Srikakulam,TMC,39.34,39.34,PASS
+Water planning,Srikakulam,freshness status,STALE - PLANNING ONLY,STALE - PLANNING ONLY,PASS
+Groundwater,Vizianagaram,current_level_m_bgl,3.2,3.20,PASS
+Groundwater,Vizianagaram,last_year_level_m_bgl,2.46,2.46,PASS
+Groundwater,Vizianagaram,pre_monsoon_level_m_bgl,6.29,6.29,PASS
+Groundwater,Vizianagaram,post_monsoon_level_m_bgl,1.87,1.87,PASS
+Groundwater,Vizianagaram,reported_available_groundwater_tmc,41.31,41.31,PASS
+Groundwater,Vizianagaram,reported_availability_billion_litres,1169.769,1169.77,PASS
+Water planning,Vizianagaram,pop,1888991.38,1888991.38,PASS
+Water planning,Vizianagaram,high,1827282.63,1827282.63,PASS
+Water planning,Vizianagaram,avg,59.39040987874193,59.39,PASS
+Water planning,Vizianagaram,maximum,78.47066694872038,78.47,PASS
+Water planning,Vizianagaram,rain,0.0,0.00,PASS
+Water planning,Vizianagaram,cells,4079.0,4079,PASS
+Water planning,Vizianagaram,demand,82227718.35,82227718.35,PASS
+Water planning,Vizianagaram,billion litres,1169.769,1169.769,PASS
+Water planning,Vizianagaram,TMC,41.31,41.31,PASS
+Water planning,Vizianagaram,freshness status,STALE - PLANNING ONLY,STALE - PLANNING ONLY,PASS
+Groundwater,Visakhapatnam,current_level_m_bgl,5.72,5.72,PASS
+Groundwater,Visakhapatnam,last_year_level_m_bgl,4.73,4.73,PASS
+Groundwater,Visakhapatnam,pre_monsoon_level_m_bgl,10.46,10.46,PASS
+Groundwater,Visakhapatnam,post_monsoon_level_m_bgl,5.23,5.23,PASS
+Groundwater,Visakhapatnam,reported_available_groundwater_tmc,4.91,4.91,PASS
+Groundwater,Visakhapatnam,reported_availability_billion_litres,139.036,139.04,PASS
+Water planning,Visakhapatnam,pop,2022921.35,2022921.35,PASS
+Water planning,Visakhapatnam,high,1982223.78,1982223.78,PASS
+Water planning,Visakhapatnam,avg,54.333220523719376,54.33,PASS
+Water planning,Visakhapatnam,maximum,63.8418877554374,63.84,PASS
+Water planning,Visakhapatnam,rain,0.0,0.00,PASS
+Water planning,Visakhapatnam,cells,1035.0,1035,PASS
+Water planning,Visakhapatnam,demand,89200070.1,89200070.10,PASS
+Water planning,Visakhapatnam,billion litres,139.036,139.036,PASS
+Water planning,Visakhapatnam,TMC,4.91,4.91,PASS
+Water planning,Visakhapatnam,freshness status,STALE - PLANNING ONLY,STALE - PLANNING ONLY,PASS
+Groundwater,Anakapalli,current_level_m_bgl,4.18,4.18,PASS
+Groundwater,Anakapalli,last_year_level_m_bgl,3.32,3.32,PASS
+Groundwater,Anakapalli,pre_monsoon_level_m_bgl,7.18,7.18,PASS
+Groundwater,Anakapalli,post_monsoon_level_m_bgl,3.38,3.38,PASS
+Groundwater,Anakapalli,reported_available_groundwater_tmc,27.23,27.23,PASS
+Groundwater,Anakapalli,reported_availability_billion_litres,771.068,771.07,PASS
+Water planning,Anakapalli,pop,2079919.24,2079919.24,PASS
+Water planning,Anakapalli,high,401722.78,401722.78,PASS
+Water planning,Anakapalli,avg,42.226637522295086,42.23,PASS
+Water planning,Anakapalli,maximum,55.10769765125049,55.11,PASS
+Water planning,Anakapalli,rain,0.0399999991059303,0.04,PASS
+Water planning,Anakapalli,cells,4223.0,4223,PASS
+Water planning,Anakapalli,demand,18077525.1,18077525.10,PASS
+Water planning,Anakapalli,billion litres,771.068,771.068,PASS
+Water planning,Anakapalli,TMC,27.23,27.23,PASS
+Water planning,Anakapalli,freshness status,STALE - PLANNING ONLY,STALE - PLANNING ONLY,PASS
+Groundwater,Kakinada,current_level_m_bgl,6.56,6.56,PASS
+Groundwater,Kakinada,last_year_level_m_bgl,6.32,6.32,PASS
+Groundwater,Kakinada,pre_monsoon_level_m_bgl,10.37,10.37,PASS
+Groundwater,Kakinada,post_monsoon_level_m_bgl,5.62,5.62,PASS
+Groundwater,Kakinada,reported_available_groundwater_tmc,36.69,36.69,PASS
+Groundwater,Kakinada,reported_availability_billion_litres,1038.945,1038.95,PASS
+Water planning,Kakinada,pop,2260863.85,2260863.85,PASS
+Water planning,Kakinada,high,0.0,0.00,PASS
+Water planning,Kakinada,avg,28.203965465058534,28.20,PASS
+Water planning,Kakinada,maximum,42.907543160941096,42.91,PASS
+Water planning,Kakinada,rain,2.450000047683716,2.45,PASS
+Water planning,Kakinada,cells,3637.0,3637,PASS
+Water planning,Kakinada,demand,0.0,0.00,PASS
+Water planning,Kakinada,billion litres,1038.945,1038.945,PASS
+Water planning,Kakinada,TMC,36.69,36.69,PASS
+Water planning,Kakinada,freshness status,STALE - PLANNING ONLY,STALE - PLANNING ONLY,PASS
+Groundwater,Total / Avg,current_level_m_bgl,4.954,5.15,FAIL
+Groundwater,Total / Avg,last_year_level_m_bgl,4.356,4.36,PASS
+Groundwater,Total / Avg,pre_monsoon_level_m_bgl,8.626000000000001,8.63,PASS
+Groundwater,Total / Avg,post_monsoon_level_m_bgl,4.1080000000000005,4.31,FAIL
+Groundwater,Total / Avg,reported_available_groundwater_tmc,149.48000000000002,149.48,PASS
+Groundwater,Total / Avg,reported_availability_billion_litres,4232.803,4232.80,PASS
