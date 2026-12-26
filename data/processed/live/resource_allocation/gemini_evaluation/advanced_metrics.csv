@@ -1,0 +1,14 @@
+metric,result
+Reference answer accuracy,100.00% (30/30)
+Answer completeness,100.00% (30/30)
+Grounded answer agreement (present answers),100.00% (30/30)
+Unsupported-answer rate (unknown cases),0.00% (0/6)
+Task relevance proxy (requested keys only),100.00% (3/3)
+Allocation constraint satisfaction,100.00% (3/3)
+Pairwise answer consistency,100.00% (30/30)
+Valid response runs,3/3
+Mean API latency (seconds),1.702
+MAE (m),0.000000
+RMSE (m),0.000000
+MAE (TMC),0.000000
+RMSE (TMC),0.000000
